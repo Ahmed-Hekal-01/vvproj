@@ -1,0 +1,43 @@
+OpenCart 4.1.0.4, run 2026-12-18 18:17
+
+DEF-01: An order can be moved to any status
+  status 1 -> 5: answer {'success': 'Success: You have modified orders!'}, stored status 5
+  status 5 -> 1: answer {'success': 'Success: You have modified orders!'}, stored status 1
+  status 1 -> 999: answer {'success': 'Success: You have modified orders!'}, stored status 999
+  expected: every change refused, order stays Pending (1)
+  actual:   stored status 999
+  => DEFECT PRESENT
+
+DEF-02: The last unit can be sold twice
+  stock before: 1
+  first customer confirms: {'redirect': 'http://localhost:8411/index.php?route=checkout/success&language=en-gb'}
+  second customer confirms: {'redirect': 'http://localhost:8411/index.php?route=checkout/success&language=en-gb'}
+  expected: second order refused, stock 0
+  actual:   2 orders accepted, stock -1
+  => DEFECT PRESENT
+
+DEF-03: Invalid quantities are answered with 'Success'
+  quantity '0': answer success, cart []
+  quantity '-3': answer success, cart []
+  quantity '2.7': answer success, cart [2]
+  quantity 'abc': answer success, cart []
+  quantity '': answer success, cart []
+  expected: 5 of 5 refused
+  actual:   5 of 5 answered with success
+  => DEFECT PRESENT
+
+DEF-04: A coupon stops working at the start of its last day
+  now 2026-12-18 18:17 UTC, coupon LASTDAY ends 2026-12-18
+  expected: accepted
+  actual:   {'error': 'Warning: Coupon is either invalid, expired or reached its usage limit!'}
+  => DEFECT PRESENT
+
+DEF-05: Line totals and order total disagree when a fixed tax applies
+  expected: the line total equals the order total (no shipping or coupon)
+  actual:   line $244.00, order $242.00
+  => DEFECT PRESENT
+
+DEF-06: The cart accepts more than the available stock
+  expected: 11 refused, stock is 10
+  actual:   answer success, cart [11]
+  => DEFECT PRESENT

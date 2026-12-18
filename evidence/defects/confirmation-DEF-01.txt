@@ -1,0 +1,9 @@
+OpenCart 4.1.0.4, run 2026-12-18 18:17
+
+DEF-01: An order can be moved to any status
+  status 1 -> 5: answer {'error': 'An order cannot change from Pending to Complete.'}, stored status 1
+  status 1 -> 1: answer {'success': 'Success: You have modified orders!'}, stored status 1
+  status 1 -> 999: answer {'error': 'An order cannot change from Pending to an unknown status.'}, stored status 1
+  expected: every change refused, order stays Pending (1)
+  actual:   stored status 1
+  => OK, not present
