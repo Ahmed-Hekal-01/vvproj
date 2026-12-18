@@ -1,0 +1,7 @@
+{
+  "name": "E-JUST order guard",
+  "description": "Permits only the agreed order status changes (BR-03, fixes DEF-01).",
+  "version": "1.0.0",
+  "author": "CSC411 team",
+  "link": "https://github.com/opencart/opencart"
+}

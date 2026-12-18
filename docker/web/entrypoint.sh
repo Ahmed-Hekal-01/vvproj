@@ -27,6 +27,7 @@ sed -i "s#DIR_SYSTEM . 'storage/'#'/var/www/storage/'#" "$html/config.php" "$htm
 ln -sfn /vv/extension/ejust "$html/extension/ejust"
 chown -R www-data:www-data /var/www/storage "$html/image"
 bash /vv/tools/in-container/reset.sh
+mariadb -h "$DB_HOST" -u"$DB_USER" -p"$DB_PASS" --skip-ssl "$DB_NAME" < /vv/docker/seed/order-guard.sql
 bash /vv/tools/in-container/guard.sh "${ORDER_GUARD:-on}"
 touch /tmp/ready
 exec docker-php-entrypoint "$@"
