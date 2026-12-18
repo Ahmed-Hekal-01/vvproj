@@ -22,6 +22,7 @@ TRUNCATE oc_customer_login;
 TRUNCATE oc_customer_authorize;
 TRUNCATE oc_address;
 TRUNCATE oc_user_login;
+UPDATE oc_statistics SET value = 0;
 
 -- 2. Products --------------------------------------------------------------
 -- 40 iPhone       : stock 10, the product used for quantity boundaries

@@ -8,10 +8,20 @@ use Opencart\System\Library\Extension\Ejust\OrderTransition;
  * An OpenCart event cannot stop a call, but it can send the call to another method.
  */
 class OrderGuard extends \Opencart\System\Engine\Controller {
-	/** Runs before checkout/order.addHistory, the only place that saves a status. */
+	/**
+	 * Runs before checkout/order.addHistory, the only place that saves a status.
+	 * It must run before the other listeners of that event (sort order -1), because
+	 * they would still send the e-mail and count the statistics of a refused change.
+	 * Order 0 does not exist, so they ignore the call.
+	 */
 	public function model(string &$route, array &$args): void {
-		if ($this->refusal((int)$args[0], (int)$args[1])) {
+		$reason = $this->refusal((int)$args[0], (int)$args[1]);
+
+		if ($reason) {
+			$this->log->write('Order guard, order ' . (int)$args[0] . ': ' . $reason);
+
 			$route = 'extension/ejust/order_guard.refuse';
+			$args = [0, 0];
 		}
 	}
 
