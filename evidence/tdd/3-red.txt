@@ -1,0 +1,30 @@
+Configuration: /vv/phpunit.xml
+
+.....................................EEEE                         41 / 41 (100%)
+
+Time: 00:00.008, Memory: 14.00 MB
+
+There were 4 errors:
+
+1) Tests\Component\OrderTransitionTest::testRefusalTellsTheManagerWhy@TC-ST-M skipped steps with data (1, 5, 'An order cannot change from P...plete.')
+Error: Call to undefined method Opencart\System\Library\Extension\Ejust\OrderTransition::refusal()
+
+/vv/tests/component/OrderTransitionTest.php:75
+
+2) Tests\Component\OrderTransitionTest::testRefusalTellsTheManagerWhy@TC-ST-M going back with data (3, 2, 'An order cannot change from S...ssing.')
+Error: Call to undefined method Opencart\System\Library\Extension\Ejust\OrderTransition::refusal()
+
+/vv/tests/component/OrderTransitionTest.php:75
+
+3) Tests\Component\OrderTransitionTest::testRefusalTellsTheManagerWhy@TC-ST-M unknown status with data (1, 999, 'An order cannot change from P...tatus.')
+Error: Call to undefined method Opencart\System\Library\Extension\Ejust\OrderTransition::refusal()
+
+/vv/tests/component/OrderTransitionTest.php:75
+
+4) Tests\Component\OrderTransitionTest::testRefusalTellsTheManagerWhy@TC-ST-M permitted: silent with data (1, 2, '')
+Error: Call to undefined method Opencart\System\Library\Extension\Ejust\OrderTransition::refusal()
+
+/vv/tests/component/OrderTransitionTest.php:75
+
+ERRORS!
+Tests: 41, Assertions: 37, Errors: 4.

@@ -60,4 +60,18 @@ final class OrderTransitionTest extends TestCase {
 	public function testSameStatusIsOnlyPermittedForConfirmedOrders(int $status, bool $permitted): void {
 		$this->assertSame($permitted, (new OrderTransition())->isPermitted($status, $status));
 	}
+
+	public static function refusals(): array {
+		return [
+			'TC-ST-M skipped steps'     => [self::PENDING, self::COMPLETE, 'An order cannot change from Pending to Complete.'],
+			'TC-ST-M going back'        => [self::SHIPPED, self::PROCESSING, 'An order cannot change from Shipped to Processing.'],
+			'TC-ST-M unknown status'    => [self::PENDING, 999, 'An order cannot change from Pending to an unknown status.'],
+			'TC-ST-M permitted: silent' => [self::PENDING, self::PROCESSING, '']
+		];
+	}
+
+	#[DataProvider('refusals')]
+	public function testRefusalTellsTheManagerWhy(int $from, int $to, string $message): void {
+		$this->assertSame($message, (new OrderTransition())->refusal($from, $to));
+	}
 }
