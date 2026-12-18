@@ -1,0 +1,13 @@
+White-box coverage: final (2026-12-18)
+
+Coupon::getCoupon (eligibility)
+  statements 34/34 = 100.0%
+  branches   44/44 = 100.0%
+  lines never run: none
+  branches never run (by line): none
+
+Coupon::getTotal (discount)
+  statements 53/55 = 96.4%
+  branches   52/54 = 96.3%
+  lines never run: 74, 95
+  branches never run (by line): 74-77, 95-98

@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Single entry point of the project. Run "./vv help".
+set -euo pipefail
+cd "$(dirname "$0")"
+
+dc()     { docker compose --progress quiet --profile runner "$@"; }
+in_web() { dc exec -T -u "$(id -u):$(id -g)" web "$@"; }
+phpunit() { in_web /opt/vv/vendor/bin/phpunit "$@"; }
+runner() { dc run --rm -T -u "$(id -u):$(id -g)" runner "$@"; }
+title()  { printf '\n=== %s ===\n' "$*"; }
+
+up()    { dc up -d --build --wait web browser; echo "Shop: http://localhost:8411  Admin: http://localhost:8411/admin (admin / admin123)"; }
+reset() { dc exec -T web bash tools/in-container/reset.sh; }
+
+component()   { title "Component tests";   phpunit --testsuite component --testdox --log-junit "$out/component.xml"; }
+integration() { title "Integration tests"; reset; phpunit --testsuite integration --testdox --log-junit "$out/integration.xml"; }
+system()      { title "System tests";      reset; runner pytest tests/system -v --junitxml="$out/system.xml"; }
+acceptance()  { title "Acceptance tests";  reset; runner pytest tests/acceptance -v --junitxml="$out/acceptance.xml"; }
+
+out="${VV_OUT:-build}"
+mkdir -p "$out"
+
+case "${1:-help}" in
+  up)       up ;;
+  down)     dc down --volumes --remove-orphans ;;
+  reset)    reset ;;
+  static)   title "Static analysis"; in_web bash tools/static-analysis.sh "${@:2}" ;;
+  component | integration | system | acceptance) "$1" ;;
+  test)     # every functional level; stops at the first failing level
+            up; component; integration; system; acceptance; title "All levels passed" ;;
+  coverage) in_web bash tools/coverage.sh ;;
+  perf)     bash performance/run.sh ;;
+  guard)    dc exec -T web bash tools/in-container/guard.sh "${2:-}" ;;
+  defects)  bash tools/reproduce-defects.sh ;;
+  *) cat <<'HELP'
+./vv up                 build and start OpenCart on http://localhost:8411
+./vv test               run the whole functional suite (starts the shop first)
+./vv component          one level only; also: integration, system, acceptance
+./vv static             static analysis
+./vv coverage           white-box coverage, initial and final
+./vv perf               JMeter experiment (needs JMeter 5.6 on this machine)
+./vv defects            reproduce every reported defect on OpenCart as shipped
+./vv guard on|off       switch the order-transition fix on or off
+./vv reset              restore the test data
+./vv down               stop and delete everything
+HELP
+  ;;
+esac

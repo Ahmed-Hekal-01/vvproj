@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/12.5/phpunit.xsd"
+         bootstrap="tests/autoload.php"
+         cacheDirectory="/tmp/phpunit"
+         colors="false"
+         beStrictAboutTestsThatDoNotTestAnything="true"
+         failOnRisky="true"
+         failOnWarning="true">
+  <testsuites>
+    <testsuite name="component"><directory>tests/component</directory></testsuite>
+    <testsuite name="integration"><directory>tests/integration</directory></testsuite>
+  </testsuites>
+  <!-- White-box target: the two business-logic functions live in these files. -->
+  <source>
+    <include>
+      <file>/var/www/html/catalog/model/marketing/coupon.php</file>
+      <file>/var/www/html/extension/opencart/catalog/model/total/coupon.php</file>
+      <directory>extension/ejust/system/library</directory>
+    </include>
+  </source>
+</phpunit>
