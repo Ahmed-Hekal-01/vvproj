@@ -25,4 +25,17 @@ class OrderTransition {
 	public function isPermitted(int $from, int $to): bool {
 		return in_array($to, self::NEXT[$from] ?? [], true);
 	}
+
+	/** Why the change is refused, or an empty string when it is permitted. */
+	public function refusal(int $from, int $to): string {
+		if ($this->isPermitted($from, $to)) {
+			return '';
+		}
+
+		$names = [1 => 'Pending', 2 => 'Processing', 3 => 'Shipped', 5 => 'Complete', 7 => 'Canceled'];
+		$fromName = isset($names[$from]) ? $names[$from] : 'an unknown status';
+		$toName = isset($names[$to]) ? $names[$to] : 'an unknown status';
+
+		return 'An order cannot change from ' . $fromName . ' to ' . $toName . '.';
+	}
 }
