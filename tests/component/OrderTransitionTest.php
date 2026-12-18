@@ -42,4 +42,22 @@ final class OrderTransitionTest extends TestCase {
 	public function testEveryTransitionBetweenStates(int $from, int $to, bool $permitted): void {
 		$this->assertSame($permitted, (new OrderTransition())->isPermitted($from, $to));
 	}
+
+	public static function sameStatus(): array {
+		return [
+			'TC-ST-N note on a Pending order'    => [self::PENDING, true],
+			'TC-ST-N note on a Processing order' => [self::PROCESSING, true],
+			'TC-ST-N note on a Shipped order'    => [self::SHIPPED, true],
+			'TC-ST-N note on a Complete order'   => [self::COMPLETE, true],
+			'TC-ST-N note on a Canceled order'   => [self::CANCELED, true],
+			'TC-ST-N an unconfirmed order'       => [self::NEW, false],
+			'TC-ST-N a status that is not ours'  => [999, false]
+		];
+	}
+
+	/** Saving a note sends the current status again. That is not a transition (RR-06). */
+	#[DataProvider('sameStatus')]
+	public function testSameStatusIsOnlyPermittedForConfirmedOrders(int $status, bool $permitted): void {
+		$this->assertSame($permitted, (new OrderTransition())->isPermitted($status, $status));
+	}
 }

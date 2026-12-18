@@ -1,0 +1,38 @@
+PHPUnit 12.5.50 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.38
+Configuration: /vv/phpunit.xml
+
+..............................FFFFF..                             37 / 37 (100%)
+
+Time: 00:00.008, Memory: 14.00 MB
+
+There were 5 failures:
+
+1) Tests\Component\OrderTransitionTest::testSameStatusIsOnlyPermittedForConfirmedOrders@TC-ST-N note on a Pending order with data (1, true)
+Failed asserting that false is identical to true.
+
+/vv/tests/component/OrderTransitionTest.php:61
+
+2) Tests\Component\OrderTransitionTest::testSameStatusIsOnlyPermittedForConfirmedOrders@TC-ST-N note on a Processing order with data (2, true)
+Failed asserting that false is identical to true.
+
+/vv/tests/component/OrderTransitionTest.php:61
+
+3) Tests\Component\OrderTransitionTest::testSameStatusIsOnlyPermittedForConfirmedOrders@TC-ST-N note on a Shipped order with data (3, true)
+Failed asserting that false is identical to true.
+
+/vv/tests/component/OrderTransitionTest.php:61
+
+4) Tests\Component\OrderTransitionTest::testSameStatusIsOnlyPermittedForConfirmedOrders@TC-ST-N note on a Complete order with data (5, true)
+Failed asserting that false is identical to true.
+
+/vv/tests/component/OrderTransitionTest.php:61
+
+5) Tests\Component\OrderTransitionTest::testSameStatusIsOnlyPermittedForConfirmedOrders@TC-ST-N note on a Canceled order with data (7, true)
+Failed asserting that false is identical to true.
+
+/vv/tests/component/OrderTransitionTest.php:61
+
+FAILURES!
+Tests: 37, Assertions: 37, Failures: 5.
