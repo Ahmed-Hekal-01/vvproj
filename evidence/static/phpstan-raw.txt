@@ -1,0 +1,12 @@
+
+=== Static analysis ===
+/opt/opencart/upload/catalog/controller/api/order.php:568:Access to an undefined property Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Cart>::$getTotals.
+/opt/opencart/upload/catalog/controller/checkout/cart.php:173:Access to an undefined property Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Cart>::$getTotals.
+/opt/opencart/upload/catalog/controller/checkout/cart.php:175:Empty array passed to foreach.
+/opt/opencart/upload/catalog/controller/checkout/confirm.php:27:Access to an undefined property Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Cart>::$getTotals.
+/opt/opencart/upload/catalog/controller/checkout/confirm.php:329:Empty array passed to foreach.
+/opt/opencart/upload/catalog/controller/checkout/payment_method.php:155:Offset 0 on non-empty-list<string> in isset() always exists and is not nullable.
+/opt/opencart/upload/catalog/controller/checkout/register.php:517:Variable $payment_country_info might not be defined.
+/opt/opencart/upload/catalog/controller/checkout/register.php:609:Variable $shipping_country_info might not be defined.
+/opt/opencart/upload/catalog/controller/checkout/register.php:693:Variable $password might not be defined.
+/opt/opencart/upload/catalog/controller/checkout/shipping_method.php:113:Offset 0 on non-empty-list<string> in isset() always exists and is not nullable.

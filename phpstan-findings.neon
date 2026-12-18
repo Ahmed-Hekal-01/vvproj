@@ -1,0 +1,61 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Access to an undefined property Opencart\\System\\Engine\\Proxy\<Opencart\\Catalog\\Model\\Checkout\\Cart\>\:\:\$getTotals\.$#'
+			identifier: property.notFound
+			count: 1
+			path: /opt/opencart/upload/catalog/controller/api/order.php
+
+		-
+			message: '#^Access to an undefined property Opencart\\System\\Engine\\Proxy\<Opencart\\Catalog\\Model\\Checkout\\Cart\>\:\:\$getTotals\.$#'
+			identifier: property.notFound
+			count: 1
+			path: /opt/opencart/upload/catalog/controller/checkout/cart.php
+
+		-
+			message: '#^Empty array passed to foreach\.$#'
+			identifier: foreach.emptyArray
+			count: 1
+			path: /opt/opencart/upload/catalog/controller/checkout/cart.php
+
+		-
+			message: '#^Access to an undefined property Opencart\\System\\Engine\\Proxy\<Opencart\\Catalog\\Model\\Checkout\\Cart\>\:\:\$getTotals\.$#'
+			identifier: property.notFound
+			count: 1
+			path: /opt/opencart/upload/catalog/controller/checkout/confirm.php
+
+		-
+			message: '#^Empty array passed to foreach\.$#'
+			identifier: foreach.emptyArray
+			count: 1
+			path: /opt/opencart/upload/catalog/controller/checkout/confirm.php
+
+		-
+			message: '#^Offset 0 on non\-empty\-list\<string\> in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: /opt/opencart/upload/catalog/controller/checkout/payment_method.php
+
+		-
+			message: '#^Variable \$password might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: /opt/opencart/upload/catalog/controller/checkout/register.php
+
+		-
+			message: '#^Variable \$payment_country_info might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: /opt/opencart/upload/catalog/controller/checkout/register.php
+
+		-
+			message: '#^Variable \$shipping_country_info might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: /opt/opencart/upload/catalog/controller/checkout/register.php
+
+		-
+			message: '#^Offset 0 on non\-empty\-list\<string\> in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: /opt/opencart/upload/catalog/controller/checkout/shipping_method.php

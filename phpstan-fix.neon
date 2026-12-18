@@ -1,0 +1,8 @@
+# Our own code: strictest level, nothing ignored.
+parameters:
+	level: max
+	tmpDir: /tmp/phpstan-fix
+	scanDirectories:
+		- /opt/opencart/upload/system
+	paths:
+		- extension/ejust/system/library

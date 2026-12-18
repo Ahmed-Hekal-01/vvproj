@@ -1,0 +1,5 @@
+# The SUT analysis with the ten findings already reviewed in docs/03-static-testing.md.
+# A finding that is not in the list makes the check (and CI) fail.
+includes:
+	- phpstan-sut.neon
+	- phpstan-findings.neon

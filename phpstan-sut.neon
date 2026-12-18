@@ -1,0 +1,27 @@
+# Static analysis of the OpenCart modules in scope.
+# Reuses OpenCart's own PHPStan extension (it explains $this->cart, $this->db ...)
+# but not its list of ignored errors, so nothing is hidden from the review.
+services:
+	-
+		class: Tools\PHPStan\RegistryPropertyReflectionExtension
+		tags: [phpstan.broker.propertiesClassReflectionExtension]
+parameters:
+	level: 6
+	tmpDir: /tmp/phpstan
+	bootstrapFiles:
+		- tools/phpstan-bootstrap.php
+	scanDirectories:
+		- /opt/opencart/upload/system
+		- /opt/opencart/upload/catalog
+	scanFiles:
+		- /opt/opencart/tools/phpstan/LoadedProperty.php
+	paths:
+		- /opt/opencart/upload/system/library/cart
+		- /opt/opencart/upload/catalog/model/catalog/product.php
+		- /opt/opencart/upload/catalog/model/checkout
+		- /opt/opencart/upload/catalog/model/marketing/coupon.php
+		- /opt/opencart/upload/catalog/controller/checkout
+		- /opt/opencart/upload/catalog/controller/api/order.php
+		- /opt/opencart/upload/extension/opencart/catalog/model/total
+		- /opt/opencart/upload/extension/opencart/catalog/controller/checkout/coupon.php
+		- /opt/opencart/upload/extension/opencart/catalog/controller/payment/cod.php
