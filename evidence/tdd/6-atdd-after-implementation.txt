@@ -1,0 +1,20 @@
+
+=== Acceptance tests ===
+test data reset
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python3.13
+rootdir: /vv
+configfile: pytest.ini
+plugins: bdd-8.1.0
+collecting ... collected 7 items
+
+tests/acceptance/test_acceptance.py::test_at05_a_guest_buys_with_a_valid_coupon PASSED [ 14%]
+tests/acceptance/test_acceptance.py::test_at06_a_coupon_below_its_minimum_gives_no_discount PASSED [ 28%]
+tests/acceptance/test_acceptance.py::test_at07_more_than_the_available_stock_cannot_be_bought PASSED [ 42%]
+tests/acceptance/test_acceptance.py::test_at01_an_order_is_prepared_in_the_normal_order PASSED [ 57%]
+tests/acceptance/test_acceptance.py::test_at02_steps_cannot_be_skipped PASSED [ 71%]
+tests/acceptance/test_acceptance.py::test_at03_a_waiting_order_can_be_canceled_and_its_stock_returns PASSED [ 85%]
+tests/acceptance/test_acceptance.py::test_at04_a_canceled_order_stays_canceled PASSED [100%]
+
+----------------- generated xml file: /vv/build/acceptance.xml -----------------
+============================== 7 passed in 17.32s ==============================
