@@ -54,7 +54,7 @@ class Browser:
 
     def search(self, text):
         self.open("common/home")
-        self.type("#search input[name=search], input[name=search]", text)
+        self.type("input[name=search]", text)
         self.click("form[action*='common/search'] button[type=submit]")
         self.wait.until(ec.url_contains("search="))
 
@@ -129,6 +129,12 @@ class Browser:
         self.type("#input-email", email)
         self.type("#input-password", password)
         self.click("#form-login button[type=submit]")
+
+    def is_logged_in(self):
+        """Only logged-in customers have a logout link in the page header."""
+        self.open("common/home")
+        self.find("input[name=search]")
+        return bool(self.driver.find_elements(By.CSS_SELECTOR, "#top a[href*='account/logout']"))
 
     # --- back office ---
 
