@@ -11,6 +11,15 @@ class OrderTransition {
 	public const COMPLETE = 5;
 	public const CANCELED = 7;
 
+	private const NAMES = [
+		self::NEW        => 'New',
+		self::PENDING    => 'Pending',
+		self::PROCESSING => 'Processing',
+		self::SHIPPED    => 'Shipped',
+		self::COMPLETE   => 'Complete',
+		self::CANCELED   => 'Canceled'
+	];
+
 	// Current status => statuses that may be saved next. A confirmed order lists
 	// itself, because saving a note sends the current status again.
 	private const NEXT = [
@@ -23,19 +32,19 @@ class OrderTransition {
 	];
 
 	public function isPermitted(int $from, int $to): bool {
-		return in_array($to, self::NEXT[$from] ?? [], true);
+		return $this->refusal($from, $to) === '';
 	}
 
 	/** Why the change is refused, or an empty string when it is permitted. */
 	public function refusal(int $from, int $to): string {
-		if ($this->isPermitted($from, $to)) {
+		if (in_array($to, self::NEXT[$from] ?? [], true)) {
 			return '';
 		}
 
-		$names = [1 => 'Pending', 2 => 'Processing', 3 => 'Shipped', 5 => 'Complete', 7 => 'Canceled'];
-		$fromName = isset($names[$from]) ? $names[$from] : 'an unknown status';
-		$toName = isset($names[$to]) ? $names[$to] : 'an unknown status';
+		return sprintf('An order cannot change from %s to %s.', $this->name($from), $this->name($to));
+	}
 
-		return 'An order cannot change from ' . $fromName . ' to ' . $toName . '.';
+	private function name(int $status): string {
+		return self::NAMES[$status] ?? 'an unknown status';
 	}
 }
