@@ -1,0 +1,11 @@
+{
+  "name": "ejust/opencart-vv",
+  "description": "CSC411 verification and validation suite for OpenCart 4.1.0.4",
+  "type": "project",
+  "require-dev": {
+    "php": ">=8.3",
+    "phpunit/phpunit": "^12.0",
+    "phpstan/phpstan": "^2.1"
+  },
+  "config": { "platform": { "php": "8.3.0" }, "sort-packages": true }
+}

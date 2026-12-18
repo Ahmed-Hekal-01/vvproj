@@ -1,0 +1,8 @@
+/vendor/
+/build/
+/.venv/
+__pycache__/
+.pytest_cache/
+.phpunit.cache/
+.phpunit.result.cache
+*.swp

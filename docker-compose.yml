@@ -1,0 +1,63 @@
+name: csc411-vv
+
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: opencart
+      MARIADB_USER: opencart
+      MARIADB_PASSWORD: opencart
+    tmpfs: /var/lib/mysql   # throw-away data: every "up" starts from zero
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 2s
+      retries: 60
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/web/Dockerfile
+    image: csc411-vv-web
+    environment: &db_env
+      DB_HOST: db
+      DB_NAME: opencart
+      DB_USER: opencart
+      DB_PASS: opencart
+      ORDER_GUARD: ${ORDER_GUARD:-on}
+    ports:
+      - "127.0.0.1:8411:8411"   # OpenCart
+      - "127.0.0.1:7900:7900"   # watch the browser tests (noVNC, password: secret)
+    volumes:
+      - .:/vv
+    depends_on:
+      db: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/ready"]
+      interval: 2s
+      retries: 90
+
+  # Shares the web container's network so that "localhost:8411" is the same
+  # address for the browser, the runner and OpenCart's own absolute links.
+  browser:
+    image: selenium/standalone-firefox:4.27.0
+    shm_size: 1gb
+    network_mode: service:web
+    depends_on:
+      web: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:4444/status"]
+      interval: 2s
+      retries: 60
+
+  runner:
+    build: docker/runner
+    image: csc411-vv-runner
+    profiles: [runner]
+    network_mode: service:web
+    environment: *db_env
+    volumes:
+      - .:/vv
+    working_dir: /vv
+    depends_on:
+      browser: { condition: service_healthy }
