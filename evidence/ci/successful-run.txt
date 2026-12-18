@@ -1,0 +1,42 @@
+
+✓ main CI · 50358671981
+Triggered via push about 6 minutes ago
+
+JOBS
+✓ verify in 3m29s (ID 155354652002)
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+verify: .github#2
+
+
+ARTIFACTS
+test-results
+
+For more information about the job, try: gh run view --job=155354652002
+View this run on GitHub: https://github.com/Ahmed-Hekal-01/vvproj/actions/runs/50358671981
+
+Set up job	success
+Run actions/checkout@v4	success
+Install dependencies and start OpenCart	success
+Static analysis	success
+Component tests	success
+Integration tests	success
+System tests	success
+Acceptance tests	success
+Server log	skipped
+Keep results and failure screenshots	success
+Post Run actions/checkout@v4	success
+Complete job	success
+
+verify	Set up job	2026-12-18T18:17:03.5600280Z ##[group]GITHUB_TOKEN Permissions
+verify	Static analysis	2026-12-18T18:19:23.5055199Z  [OK] No errors                                                                 
+verify	Static analysis	2026-12-18T18:19:28.3980118Z  [OK] No errors                                                                 
+verify	Component tests	2026-12-18T18:19:28.7096725Z  ✔ Every transition between states with data set "TC-ST-C Pending to Complete"
+verify	Component tests	2026-12-18T18:19:28.7143919Z OK, but there were issues!
+verify	Component tests	2026-12-18T18:19:28.7144524Z Tests: 84, Assertions: 87, Incomplete: 1.
+verify	Integration tests	2026-12-18T18:19:29.6043763Z    │ DEF-05 is open: Failed asserting that 242.0 matches expected 244.0.
+verify	Integration tests	2026-12-18T18:19:29.6060091Z OK, but there were issues!
+verify	Integration tests	2026-12-18T18:19:29.6060509Z Tests: 16, Assertions: 33, Incomplete: 2.
+verify	System tests	2026-12-18T18:20:08.0942235Z ======================== 40 passed, 8 xfailed in 26.82s ========================
+verify	Acceptance tests	2026-12-18T18:20:29.0758529Z ============================== 7 passed in 18.33s ==============================

@@ -1,0 +1,112 @@
+
+=== Component tests ===
+PHPUnit 12.5.50 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.38
+Configuration: /vv/phpunit.xml
+
+.........................I....................................... 65 / 84 ( 77%)
+...................                                               84 / 84 (100%)
+
+Time: 00:00.019, Memory: 16.00 MB
+
+Coupon Discount (Tests\Component\CouponDiscount)
+ ✔ TC-CD-01 10 percent of 200 is 20
+ ✔ TC-CD-02 fixed 20 off 200 leaves 180
+ ✔ TC-CD-03 fixed discount is shared between lines and stays 20 in total
+ ✔ TC-CD-04 fixed discount larger than the cart never goes below zero
+ ✔ Nothing happens without coupon in session
+ ✔ Refused coupon gives no discount
+ ✔ Coupon limited to one product discounts only that line
+ ✔ Percentage tax is reduced but fixed tax is not
+ ✔ Free shipping coupon also removes shipping cost and its tax
+ ✔ Free shipping without shipping tax
+ ✔ Discount is capped at order total
+
+Coupon Eligibility (Tests\Component\CouponEligibility)
+ ✔ Decision table with data set "TC-DT-01 rule 1: all conditions true"
+ ✔ Decision table with data set "TC-DT-02 rule 2: minimum not met"
+ ✔ Decision table with data set "TC-DT-03 rule 3: outside dates"
+ ✔ Decision table with data set "TC-DT-04 rule 4: dates and minimum"
+ ✔ Decision table with data set "TC-DT-05 rule 5: disabled"
+ ✔ Decision table with data set "TC-DT-06 rule 6: disabled, minimum"
+ ✔ Decision table with data set "TC-DT-07 rule 7: disabled, dates"
+ ✔ Decision table with data set "TC-DT-08 rule 8: all false"
+ ✔ Minimum subtotal boundary with data set "TC-BV-11 just below"
+ ✔ Minimum subtotal boundary with data set "TC-BV-12 exactly on"
+ ✔ Minimum subtotal boundary with data set "TC-BV-13 just above"
+ ✔ Validity date boundary with data set "TC-BV-14 starts tomorrow"
+ ✔ Validity date boundary with data set "TC-BV-15 starts today"
+ ✔ Validity date boundary with data set "TC-BV-17 ended yesterday"
+ ∅ TC-BV-16 coupon is accepted on its last valid day
+   │
+   │ DEF-04 is open: A coupon must work on its end date
+   │
+   │ /vv/tests/support/KnownDefect.php:17
+   │ /vv/tests/component/CouponEligibilityTest.php:98
+   │
+ ✔ Coupon without dates never expires
+ ✔ Total usage limit with data set "one use left"
+ ✔ Total usage limit with data set "limit reached"
+ ✔ Usage limit per customer with data set "one use left"
+ ✔ Usage limit per customer with data set "limit reached"
+ ✔ Usage limit per customer with data set "no limit"
+ ✔ Coupon for customers only with data set "guest is refused"
+ ✔ Coupon for customers only with data set "customer is accepted"
+ ✔ Coupon limited to product lists only matching lines
+ ✔ Coupon limited to product is refused when product is not in cart
+ ✔ Coupon limited to category matches products in that category
+
+Order Transition (Tests\Component\OrderTransition)
+ ✔ Every transition between states with data set "TC-ST-C new to Pending"
+ ✔ Every transition between states with data set "TC-ST-C new to Processing"
+ ✔ Every transition between states with data set "TC-ST-C new to Shipped"
+ ✔ Every transition between states with data set "TC-ST-C new to Complete"
+ ✔ Every transition between states with data set "TC-ST-C new to Canceled"
+ ✔ Every transition between states with data set "TC-ST-C Pending to new"
+ ✔ Every transition between states with data set "TC-ST-C Pending to Processing"
+ ✔ Every transition between states with data set "TC-ST-C Pending to Shipped"
+ ✔ Every transition between states with data set "TC-ST-C Pending to Complete"
+ ✔ Every transition between states with data set "TC-ST-C Pending to Canceled"
+ ✔ Every transition between states with data set "TC-ST-C Processing to new"
+ ✔ Every transition between states with data set "TC-ST-C Processing to Pending"
+ ✔ Every transition between states with data set "TC-ST-C Processing to Shipped"
+ ✔ Every transition between states with data set "TC-ST-C Processing to Complete"
+ ✔ Every transition between states with data set "TC-ST-C Processing to Canceled"
+ ✔ Every transition between states with data set "TC-ST-C Shipped to new"
+ ✔ Every transition between states with data set "TC-ST-C Shipped to Pending"
+ ✔ Every transition between states with data set "TC-ST-C Shipped to Processing"
+ ✔ Every transition between states with data set "TC-ST-C Shipped to Complete"
+ ✔ Every transition between states with data set "TC-ST-C Shipped to Canceled"
+ ✔ Every transition between states with data set "TC-ST-C Complete to new"
+ ✔ Every transition between states with data set "TC-ST-C Complete to Pending"
+ ✔ Every transition between states with data set "TC-ST-C Complete to Processing"
+ ✔ Every transition between states with data set "TC-ST-C Complete to Shipped"
+ ✔ Every transition between states with data set "TC-ST-C Complete to Canceled"
+ ✔ Every transition between states with data set "TC-ST-C Canceled to new"
+ ✔ Every transition between states with data set "TC-ST-C Canceled to Pending"
+ ✔ Every transition between states with data set "TC-ST-C Canceled to Processing"
+ ✔ Every transition between states with data set "TC-ST-C Canceled to Shipped"
+ ✔ Every transition between states with data set "TC-ST-C Canceled to Complete"
+ ✔ Same status is only permitted for confirmed orders with data set "TC-ST-N note on a Pending order"
+ ✔ Same status is only permitted for confirmed orders with data set "TC-ST-N note on a Processing order"
+ ✔ Same status is only permitted for confirmed orders with data set "TC-ST-N note on a Shipped order"
+ ✔ Same status is only permitted for confirmed orders with data set "TC-ST-N note on a Complete order"
+ ✔ Same status is only permitted for confirmed orders with data set "TC-ST-N note on a Canceled order"
+ ✔ Same status is only permitted for confirmed orders with data set "TC-ST-N an unconfirmed order"
+ ✔ Same status is only permitted for confirmed orders with data set "TC-ST-N a status that is not ours"
+ ✔ Refusal tells the manager why with data set "TC-ST-M skipped steps"
+ ✔ Refusal tells the manager why with data set "TC-ST-M going back"
+ ✔ Refusal tells the manager why with data set "TC-ST-M unknown status"
+ ✔ Refusal tells the manager why with data set "TC-ST-M permitted: silent"
+
+Tax (Tests\Component\Tax)
+ ✔ Price with tax with data set "TC-TX-01 percentage only"
+ ✔ Price with tax with data set "TC-TX-02 fixed only"
+ ✔ Price with tax with data set "TC-TX-03 percentage and fixed"
+ ✔ Price with tax with data set "TC-TX-04 price zero"
+ ✔ Price with tax with data set "TC-TX-05 no tax rule"
+ ✔ TC-TX-06 tax can be switched off
+
+OK, but there were issues!
+Tests: 84, Assertions: 87, Incomplete: 1.

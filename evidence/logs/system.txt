@@ -1,0 +1,70 @@
+
+=== System tests ===
+test data reset
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python3.13
+rootdir: /vv
+configfile: pytest.ini
+plugins: bdd-8.1.0
+collecting ... collected 48 items
+
+tests/system/test_business_rules.py::test_valid_quantity_is_added[TC-EP-01 inside the range] PASSED [  2%]
+tests/system/test_business_rules.py::test_valid_quantity_is_added[TC-BV-02 minimum] PASSED [  4%]
+tests/system/test_business_rules.py::test_valid_quantity_is_added[TC-BV-03 above minimum] PASSED [  6%]
+tests/system/test_business_rules.py::test_valid_quantity_is_added[TC-BV-04 below maximum] PASSED [  8%]
+tests/system/test_business_rules.py::test_valid_quantity_is_added[TC-BV-05 maximum] PASSED [ 10%]
+tests/system/test_business_rules.py::test_invalid_quantity_is_refused[TC-EP-02 negative] XFAIL [ 12%]
+tests/system/test_business_rules.py::test_invalid_quantity_is_refused[TC-EP-03 above stock] XFAIL [ 14%]
+tests/system/test_business_rules.py::test_invalid_quantity_is_refused[TC-EP-04 decimal] XFAIL [ 16%]
+tests/system/test_business_rules.py::test_invalid_quantity_is_refused[TC-EP-05 text] XFAIL [ 18%]
+tests/system/test_business_rules.py::test_invalid_quantity_is_refused[TC-EP-06 empty] XFAIL [ 20%]
+tests/system/test_business_rules.py::test_invalid_quantity_is_refused[TC-BV-01 below minimum] XFAIL [ 22%]
+tests/system/test_business_rules.py::test_invalid_quantity_is_refused[TC-BV-06 above maximum] XFAIL [ 25%]
+tests/system/test_business_rules.py::test_password_length[TC-BV-07 too short] PASSED [ 27%]
+tests/system/test_business_rules.py::test_password_length[TC-BV-08 minimum] PASSED [ 29%]
+tests/system/test_business_rules.py::test_password_length[TC-BV-09 maximum] PASSED [ 31%]
+tests/system/test_business_rules.py::test_password_length[TC-BV-10 too long] PASSED [ 33%]
+tests/system/test_business_rules.py::test_valid_coupon_is_accepted[TC-EP-07 percentage] PASSED [ 35%]
+tests/system/test_business_rules.py::test_valid_coupon_is_accepted[TC-EP-08 fixed amount] PASSED [ 37%]
+tests/system/test_business_rules.py::test_invalid_coupon_is_refused[TC-EP-09 unknown] PASSED [ 39%]
+tests/system/test_business_rules.py::test_invalid_coupon_is_refused[TC-EP-10 disabled] PASSED [ 41%]
+tests/system/test_business_rules.py::test_invalid_coupon_is_refused[TC-EP-11 expired] PASSED [ 43%]
+tests/system/test_business_rules.py::test_invalid_coupon_is_refused[TC-EP-12 not started] PASSED [ 45%]
+tests/system/test_business_rules.py::test_invalid_coupon_is_refused[TC-EP-13 empty] PASSED [ 47%]
+tests/system/test_business_rules.py::test_permitted_transition[TC-ST-02 Pending to Processing] PASSED [ 50%]
+tests/system/test_business_rules.py::test_permitted_transition[TC-ST-03 Processing to Shipped] PASSED [ 52%]
+tests/system/test_business_rules.py::test_permitted_transition[TC-ST-04 Shipped to Complete] PASSED [ 54%]
+tests/system/test_business_rules.py::test_permitted_transition[TC-ST-05 Pending to Canceled] PASSED [ 56%]
+tests/system/test_business_rules.py::test_tc_st_01_new_order_becomes_pending PASSED [ 58%]
+tests/system/test_business_rules.py::test_forbidden_transition[TC-ST-06 Pending to Complete] PASSED [ 60%]
+tests/system/test_business_rules.py::test_forbidden_transition[TC-ST-07 Processing to Canceled] PASSED [ 62%]
+tests/system/test_business_rules.py::test_forbidden_transition[TC-ST-08 Shipped to Pending] PASSED [ 64%]
+tests/system/test_business_rules.py::test_forbidden_transition[TC-ST-09 Complete to Processing] PASSED [ 66%]
+tests/system/test_business_rules.py::test_forbidden_transition[TC-ST-10 Canceled to Pending] PASSED [ 68%]
+tests/system/test_business_rules.py::test_forbidden_transition[TC-ST-11 Pending to a status that does not exist] PASSED [ 70%]
+tests/system/test_shop_in_browser.py::test_tc_sy_01_product_page_shows_name_price_and_description PASSED [ 72%]
+tests/system/test_shop_in_browser.py::test_tc_sy_02_search_returns_only_matching_products PASSED [ 75%]
+tests/system/test_shop_in_browser.py::test_tc_sy_03_search_without_result_says_so PASSED [ 77%]
+tests/system/test_shop_in_browser.py::test_tc_sy_04_new_customer_can_register_and_is_logged_in PASSED [ 79%]
+tests/system/test_shop_in_browser.py::test_tc_sy_05_login_with_valid_credentials PASSED [ 81%]
+tests/system/test_shop_in_browser.py::test_login_with_invalid_credentials_is_refused[TC-SY-06 wrong password] PASSED [ 83%]
+tests/system/test_shop_in_browser.py::test_login_with_invalid_credentials_is_refused[TC-SY-07 unknown e-mail] PASSED [ 85%]
+tests/system/test_shop_in_browser.py::test_tc_sy_08_changing_quantity_updates_the_total PASSED [ 87%]
+tests/system/test_shop_in_browser.py::test_tc_sy_09_removing_the_last_product_empties_the_cart PASSED [ 89%]
+tests/system/test_shop_in_browser.py::test_checkout_names_the_missing_field[TC-SY-10 first name] PASSED [ 91%]
+tests/system/test_shop_in_browser.py::test_checkout_names_the_missing_field[TC-SY-11 e-mail] PASSED [ 93%]
+tests/system/test_shop_in_browser.py::test_checkout_names_the_missing_field[TC-SY-12 address] PASSED [ 95%]
+tests/system/test_shop_in_browser.py::test_tc_sy_13_manager_finds_the_order_and_updates_it PASSED [ 97%]
+tests/system/test_shop_in_browser.py::test_tc_sy_14_last_unit_is_sold_only_once XFAIL [100%]
+
+------------------- generated xml file: /vv/build/system.xml -------------------
+=========================== short test summary info ============================
+XFAIL tests/system/test_business_rules.py::test_invalid_quantity_is_refused[TC-EP-02 negative] - DEF-03 invalid quantity is answered with 'Success'
+XFAIL tests/system/test_business_rules.py::test_invalid_quantity_is_refused[TC-EP-03 above stock] - DEF-06 quantity above stock is accepted by the cart
+XFAIL tests/system/test_business_rules.py::test_invalid_quantity_is_refused[TC-EP-04 decimal] - DEF-03 invalid quantity is answered with 'Success'
+XFAIL tests/system/test_business_rules.py::test_invalid_quantity_is_refused[TC-EP-05 text] - DEF-03 invalid quantity is answered with 'Success'
+XFAIL tests/system/test_business_rules.py::test_invalid_quantity_is_refused[TC-EP-06 empty] - DEF-03 invalid quantity is answered with 'Success'
+XFAIL tests/system/test_business_rules.py::test_invalid_quantity_is_refused[TC-BV-01 below minimum] - DEF-03 invalid quantity is answered with 'Success'
+XFAIL tests/system/test_business_rules.py::test_invalid_quantity_is_refused[TC-BV-06 above maximum] - DEF-06 quantity above stock is accepted by the cart
+XFAIL tests/system/test_shop_in_browser.py::test_tc_sy_14_last_unit_is_sold_only_once - DEF-02 the last unit is sold twice
+======================== 40 passed, 8 xfailed in 21.63s ========================

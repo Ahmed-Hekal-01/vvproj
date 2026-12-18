@@ -128,8 +128,8 @@ def test_permitted_transition(order_in, admin, db, start, target):
     assert db.order_status(order_id) == target
 
 
-def test_new_order_becomes_pending(order_in):
-    """TC-ST-01: confirming the order takes it from new to Pending."""
+def test_tc_st_01_new_order_becomes_pending(order_in):
+    """Confirming the order takes it from new to Pending."""
     order_in(PENDING)
 
 

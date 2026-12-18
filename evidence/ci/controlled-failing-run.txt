@@ -1,0 +1,53 @@
+
+X ci-controlled-failure CI · 50359277385
+Triggered via push about 2 minutes ago
+
+JOBS
+X verify in 2m20s (ID 155356772371)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Install dependencies and start OpenCart
+  ✓ Static analysis
+  X Component tests
+  - Integration tests
+  - System tests
+  - Acceptance tests
+  ✓ Server log
+  ✓ Keep results and failure screenshots
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+verify: .github#2
+
+X Process completed with exit code 1.
+verify: .github#132
+
+
+ARTIFACTS
+test-results
+
+To see what failed, try: gh run view 50359277385 --log-failed
+View this run on GitHub: https://github.com/Ahmed-Hekal-01/vvproj/actions/runs/50359277385
+
+Set up job	success
+Run actions/checkout@v4	success
+Install dependencies and start OpenCart	success
+Static analysis	success
+Component tests	failure
+Integration tests	skipped
+System tests	skipped
+Acceptance tests	skipped
+Server log	success
+Keep results and failure screenshots	success
+Post Run actions/checkout@v4	success
+Complete job	success
+
+verify	Set up job	2026-12-18T18:20:24.2367790Z ##[group]GITHUB_TOKEN Permissions
+verify	Static analysis	2026-12-18T18:22:35.9886966Z  [OK] No errors                                                                 
+verify	Static analysis	2026-12-18T18:22:40.0485402Z  [OK] No errors                                                                 
+verify	Component tests	2026-12-18T18:22:40.2940462Z  ✘ Every transition between states with data set "TC-ST-C Pending to Complete"
+verify	Component tests	2026-12-18T18:22:40.2941246Z    │ Failed asserting that true is identical to false.
+verify	Component tests	2026-12-18T18:22:40.2966508Z    │ Failed asserting that two strings are identical.
+verify	Component tests	2026-12-18T18:22:40.2975176Z Tests: 84, Assertions: 87, Failures: 2, Incomplete: 1.
