@@ -21,6 +21,10 @@ class OrderTransition {
 	];
 
 	public function isPermitted(int $from, int $to): bool {
+		if ($from === $to && $from !== self::NEW && isset(self::NEXT[$from])) {
+			return true;
+		}
+
 		return in_array($to, self::NEXT[$from] ?? [], true);
 	}
 }
