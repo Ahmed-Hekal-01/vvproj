@@ -24,7 +24,7 @@ class OrderTransition {
 	// itself, because saving a note sends the current status again.
 	private const NEXT = [
 		self::NEW        => [self::PENDING],
-		self::PENDING    => [self::PENDING, self::PROCESSING, self::CANCELED],
+		self::PENDING    => [self::PENDING, self::PROCESSING, self::CANCELED, self::COMPLETE],
 		self::PROCESSING => [self::PROCESSING, self::SHIPPED],
 		self::SHIPPED    => [self::SHIPPED, self::COMPLETE],
 		self::COMPLETE   => [self::COMPLETE],
