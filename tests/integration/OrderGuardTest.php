@@ -53,4 +53,15 @@ final class OrderGuardTest extends ShopTestCase {
 		$this->assertSame(self::PROCESSING, $this->orderStatus($order));
 		$this->assertSame(2, $this->historyCount($order));
 	}
+
+	#[TestDox('TC-IN-16 a refused change does not reach the statistics or the e-mails')]
+	public function testRefusedChangeIsInvisibleToOtherListeners(): void {
+		$order = $this->pendingOrder();
+		$statistics = fn (): array => RealShop::db()->query('SELECT code, value FROM oc_statistics ORDER BY code')->rows;
+		$before = $statistics();
+
+		$this->setStatus($order, self::COMPLETE);
+
+		$this->assertSame($before, $statistics());
+	}
 }

@@ -1,0 +1,66 @@
+
+=== Integration tests ===
+test data reset
+PHPUnit 12.5.50 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.38
+Configuration: /vv/phpunit.xml
+
+..I.......F....I                                                  16 / 16 (100%)
+
+Time: 00:00.394, Memory: 20.00 MB
+
+Cart Totals (Tests\Integration\CartTotals)
+ ✔ TC-IN-05 coupon reduces subtotal and tax
+ ✔ TC-IN-06 coupon stops working when cart drops below minimum
+ ∅ TC-IN-07 line prices add up to the order total
+   │
+   │ DEF-05 is open: Failed asserting that 242.0 matches expected 244.0.
+   │
+   │ /vv/tests/support/KnownDefect.php:17
+   │ /vv/tests/integration/CartTotalsTest.php:41
+   │
+
+Catalog Cart (Tests\Integration\CatalogCart)
+ ✔ TC-IN-01 product found by search can be added at its catalog price
+ ✔ TC-IN-02 price change in catalog reaches an open cart
+ ✔ TC-IN-03 cart reports stock problem only above available quantity
+ ✔ TC-IN-04 guest cart moves to the account at login
+
+Order Guard (Tests\Integration\OrderGuard)
+ ✔ TC-IN-13 a refused change leaves status, history and stock untouched
+ ✔ TC-IN-14 the manager sees why a change is refused
+ ✔ TC-IN-15 a permitted change is saved as before
+ ✘ TC-IN-16 a refused change does not reach the statistics or the e-mails
+   │
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │  Array &0 [
+   │      0 => Array &1 [
+   │          'code' => 'order_complete',
+   │ -        'value' => '0.0000',
+   │ +        'value' => '1.0000',
+   │      ],
+   │      1 => Array &2 [
+   │          'code' => 'order_other',
+   │
+   │ /vv/tests/integration/OrderGuardTest.php:65
+   │
+
+Order Stock (Tests\Integration\OrderStock)
+ ✔ TC-IN-08 confirming an order reduces stock
+ ✔ TC-IN-09 cancelling an order returns stock
+ ✔ TC-IN-10 processing an order does not reduce stock twice
+ ✔ TC-IN-11 coupon use is recorded and released on cancel
+ ∅ TC-IN-12 last unit cannot be sold twice
+   │
+   │ DEF-02 is open: stock must not become negative
+   │
+   │ /vv/tests/support/KnownDefect.php:17
+   │ /vv/tests/integration/OrderStockTest.php:75
+   │
+
+FAILURES!
+Tests: 16, Assertions: 33, Failures: 1, Incomplete: 2.
