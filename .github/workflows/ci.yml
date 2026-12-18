@@ -1,0 +1,35 @@
+# Each step is a required stage: when one fails, the later stages do not run.
+name: CI
+
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies and start OpenCart
+        run: ./vv up
+      - name: Static analysis
+        run: ./vv static
+      - name: Component tests
+        run: ./vv component
+      - name: Integration tests
+        run: ./vv integration
+      - name: System tests
+        run: ./vv system
+      - name: Acceptance tests
+        run: ./vv acceptance
+      - name: Server log
+        if: failure()
+        run: docker compose logs --tail 100 web
+      - name: Keep results and failure screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: build
