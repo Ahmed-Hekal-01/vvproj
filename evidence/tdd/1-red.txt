@@ -1,0 +1,15 @@
+
+/vv/tests/component/OrderTransitionTest.php:43
+
+29) Tests\Component\OrderTransitionTest::testEveryTransitionBetweenStates@TC-ST-C Canceled to Shipped with data (7, 3, false)
+Error: Class "Opencart\System\Library\Extension\Ejust\OrderTransition" not found
+
+/vv/tests/component/OrderTransitionTest.php:43
+
+30) Tests\Component\OrderTransitionTest::testEveryTransitionBetweenStates@TC-ST-C Canceled to Complete with data (7, 5, false)
+Error: Class "Opencart\System\Library\Extension\Ejust\OrderTransition" not found
+
+/vv/tests/component/OrderTransitionTest.php:43
+
+ERRORS!
+Tests: 30, Assertions: 0, Errors: 30.
