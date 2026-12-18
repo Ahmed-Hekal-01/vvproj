@@ -10,10 +10,7 @@ use Opencart\System\Library\Extension\Ejust\OrderTransition;
 class OrderGuard extends \Opencart\System\Engine\Controller {
 	/** Runs before checkout/order.addHistory, the only place that saves a status. */
 	public function model(string &$route, array &$args): void {
-		$this->load->model('checkout/order');
-		$order = $this->model_checkout_order->getOrder((int)$args[0]);
-
-		if ($order && (new OrderTransition())->refusal((int)$order['order_status_id'], (int)$args[1])) {
+		if ($this->refusal((int)$args[0], (int)$args[1])) {
 			$route = 'extension/ejust/order_guard.refuse';
 		}
 	}
@@ -24,21 +21,25 @@ class OrderGuard extends \Opencart\System\Engine\Controller {
 			return;
 		}
 
-		$this->load->model('checkout/order');
-		$order = $this->model_checkout_order->getOrder((int)($this->request->post['order_id'] ?? 0));
+		$post = $this->request->post;
+		$reason = $this->refusal((int)($post['order_id'] ?? 0), (int)($post['order_status_id'] ?? 0));
 
-		if ($order) {
-			$reason = (new OrderTransition())->refusal((int)$order['order_status_id'], (int)($this->request->post['order_status_id'] ?? 0));
-
-			if ($reason) {
-				$route = 'extension/ejust/event/order_guard.refuse';
-				$args = [$reason];
-			}
+		if ($reason) {
+			$route = 'extension/ejust/event/order_guard.refuse';
+			$args = [$reason];
 		}
 	}
 
 	public function refuse(string $reason = ''): void {
 		$this->response->addHeader('Content-Type: application/json');
 		$this->response->setOutput((string)json_encode(['error' => $reason]));
+	}
+
+	/** Empty when the change is permitted. OpenCart itself reports an order that does not exist. */
+	private function refusal(int $orderId, int $statusId): string {
+		$this->load->model('checkout/order');
+		$order = $this->model_checkout_order->getOrder($orderId);
+
+		return $order ? (new OrderTransition())->refusal((int)$order['order_status_id'], $statusId) : '';
 	}
 }
