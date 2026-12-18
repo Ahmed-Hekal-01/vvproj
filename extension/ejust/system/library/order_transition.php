@@ -11,20 +11,18 @@ class OrderTransition {
 	public const COMPLETE = 5;
 	public const CANCELED = 7;
 
+	// Current status => statuses that may be saved next. A confirmed order lists
+	// itself, because saving a note sends the current status again.
 	private const NEXT = [
 		self::NEW        => [self::PENDING],
-		self::PENDING    => [self::PROCESSING, self::CANCELED],
-		self::PROCESSING => [self::SHIPPED],
-		self::SHIPPED    => [self::COMPLETE],
-		self::COMPLETE   => [],
-		self::CANCELED   => []
+		self::PENDING    => [self::PENDING, self::PROCESSING, self::CANCELED],
+		self::PROCESSING => [self::PROCESSING, self::SHIPPED],
+		self::SHIPPED    => [self::SHIPPED, self::COMPLETE],
+		self::COMPLETE   => [self::COMPLETE],
+		self::CANCELED   => [self::CANCELED]
 	];
 
 	public function isPermitted(int $from, int $to): bool {
-		if ($from === $to && $from !== self::NEW && isset(self::NEXT[$from])) {
-			return true;
-		}
-
 		return in_array($to, self::NEXT[$from] ?? [], true);
 	}
 }
